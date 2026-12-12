@@ -1,0 +1,8 @@
+{
+  "scope": "最多 64 项的 FIFO 整数任务池，调用方领取后执行异步任务，按编号完成或取消。没有后台线程。",
+  "domain": "枚举并发上限 1 到 4 和 0 到 7 个提交，核对首轮调度和重复完成。",
+  "mutant": [
+    "    if p.active >= p.limit { return -1; }",
+    "    if p.active > p.limit { return -1; }"
+  ]
+}
