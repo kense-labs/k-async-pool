@@ -1,15 +1,19 @@
-# 有界任务池接口草案
+# async_pool API
 
-建议导入名为 `async_pool`。以下为讨论用伪签名，未承诺 K ABI。
+Namespace: `async_pool`
 
-```text
-submit_task(input, options) -> Result
-pool_diagnostic(error) -> Diagnostic
-```
+## Types
 
-| 契约 | 含义 |
-| --- | --- |
-| 输入 | 任务与调度事件，首个夹具使用「为有界任务池构造最小有效任务与调度事件，调用 submit_task。对照组覆盖一个已完成任务和两个等待任务」 |
-| 成功 | 返回完成或取消结果，可按[验收用例](ACCEPTANCE.md)复核 |
-| 失败 | 保留错误分类和出错上下文。取消竞争后不得重复通知 |
-| 生命周期 | 调用方持有输入。跨调用保存的数据须显式复制或转移所有权 |
+- `struct Pool` — Bounded concurrency task pool (capacity 64).
+
+## Functions
+
+- `reset(p: Pool&, limit: i64)` — Reset pool state with a new concurrency limit.
+- `pool_diagnostic(p: Pool&) -> const u8[:]` — Return diagnostic string if limit is invalid or pool is full, else `""`.
+- `submit_task(p: Pool&, value: i64) -> i64` — Enqueue a task with input `value`, returning task ID or `-1`.
+- `claim(p: Pool&) -> i64` — Claim the next queued task if `active < limit`, returning task ID or `-1`.
+- `finish(p: Pool&, id: i64, value: i64, cancel: bool) -> bool` — Mark task `id` completed with `value` or cancelled.
+- `pending_count(p: Pool&) -> i64` — Return the number of queued tasks.
+- `completed_count(p: Pool&) -> i64` — Return the number of completed tasks.
+- `result_of(p: Pool&, id: i64) -> i64, bool` — Read the output value of a completed task.
+- `cancel_all(p: Pool&) -> i64` — Cancel all queued and active tasks, returning the count cancelled.

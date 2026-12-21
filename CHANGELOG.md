@@ -2,6 +2,12 @@
 
 All notable changes to `k-async-pool` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.3.0] - 2026-12-21
+
+### Added
+- Added `reset`, `pending_count`, `completed_count`, `result_of`, and `cancel_all` to `async_pool`.
+- Enabled zero-reinit `Pool` reuse via `reset`.
+
 ## [0.2.2] - 2026-12-21
 
 ### Performance & Verification
