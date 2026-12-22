@@ -3,6 +3,10 @@
   "domain": "枚举并发上限 1 到 4 和 0 到 7 个提交，核对首轮调度和重复完成。",
   "mutant": [
     "    if p.active >= p.limit { return -1; }",
+    "    if p.active >= p.limit { return 0; }"
+  ],
+  "overcommitMutant": [
+    "    if p.active >= p.limit { return -1; }",
     "    if p.active > p.limit { return -1; }"
   ]
 }
