@@ -1,10 +1,10 @@
 # 有限域契约验证
 
-- 实现提交 `58ac9c9b6d34cfe3616c8e46a0b5297438f552f6`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `d0a8499991aa242c43666a87559c741cd076d7c1`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为最多 64 项的 FIFO 整数任务池，调用方领取后执行异步任务，按编号完成或取消。没有后台线程。
 - [独立判据及枚举](model.k) 生成 256 个观察值，期望为真的有 60 个，为假的有 196 个。
 - 输入边界为枚举并发上限 1 到 4 和 0 到 7 个提交，核对首轮调度和重复完成。
-- 契约文件 SHA-256 为 `f6f254b5b9e6ebde0f9872a48972a20abdd8a12f804fb5cc6f4034f2a8a2d7c0`。
+- 契约文件 SHA-256 为 `617c0362ac2b6b828b2fd20fc0c1ed1133d28aa1c93efd0b6bb9cd09c07e2fda`。
 
 ## 结果
 
@@ -21,7 +21,7 @@ TLC 穷举前 N−1 和全部 N 个观察值。每个编号由 K 测试程序的
 
 ## 反例
 
-在临时副本把 `    if p.active >= p.limit { return -1; }` 改为 `    if p.active > p.limit { return -1; }` 后，第 17 号观察值出现反例。预期 0，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
+在临时副本把 `    if p.active >= p.limit { return -1; }` 改为 `    if p.active >= p.limit { return 0; }` 后，第 9 号观察值出现反例。预期 0，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
 
 ## 复核
 
